@@ -8,6 +8,8 @@ import java.util.regex.Pattern;
  * must not rewrite the {@code Nick} inside {@code Nickname}.
  */
 public final class TokenReplacer {
+	private static final String NAME_START = "(?:(?<![A-Za-z0-9_])|(?<=§[0-9A-FK-ORa-fk-or]))";
+
 	private TokenReplacer() {
 	}
 
@@ -36,6 +38,6 @@ public final class TokenReplacer {
 		if (token.indexOf(' ') >= 0) {
 			return Pattern.compile(Pattern.quote(token));
 		}
-		return Pattern.compile("(?<![A-Za-z0-9_])" + Pattern.quote(token) + "(?![A-Za-z0-9_])");
+		return Pattern.compile(NAME_START + Pattern.quote(token) + "(?![A-Za-z0-9_])");
 	}
 }

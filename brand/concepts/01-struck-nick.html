@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1024px">
+  <meta name="imgtl:height" content="1024px">
+  <meta name="imgtl:background" content="#fafaf7">
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #0e1310;
+      --green: #00c853;
+    }
+    html, body { background: var(--paper); margin: 0; }
+    .page { width: 100%; height: 100%; display: block; }
+    svg { width: 100%; height: 100%; display: block; }
+    .word {
+      font-family: var(--imgtl-sans);
+      font-weight: 700;
+      font-size: 160px;
+      letter-spacing: -0.05em;
+      fill: var(--ink);
+    }
+    .mono {
+      font-family: var(--imgtl-sans);
+      font-weight: 700;
+      font-size: 240px;
+      fill: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="NoNick — Struck Nick">
+      <!-- icon: ink tile with N struck by green slash -->
+      <rect x="352" y="140" width="320" height="320" rx="68" fill="#0e1310"/>
+      <text class="mono" x="512" y="380" text-anchor="middle">N</text>
+      <line x1="436" y1="416" x2="596" y2="176" stroke="#00c853" stroke-width="44"/>
+
+      <!-- wordmark -->
+      <text class="word" x="512" y="830" text-anchor="middle">NoNi<tspan fill="#00c853">ck</tspan></text>
+    </svg>
+  </main>
+</body>
+</html>

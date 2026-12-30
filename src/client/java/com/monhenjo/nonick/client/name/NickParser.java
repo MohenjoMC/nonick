@@ -20,11 +20,12 @@ import java.util.regex.Pattern;
 public final class NickParser {
 	private static final Pattern USERNAME = Pattern.compile("^[A-Za-z0-9_]{3,16}$");
 	private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_]{3,16}");
+	private static final Pattern NPC_MARKER = Pattern.compile("\\[\\s*NPC\\s*\\]", Pattern.CASE_INSENSITIVE);
 
 	private static final Set<String> RANK_WORDS = Set.of(
-		"ADMIN", "ADMINISTRATOR", "BUILDER", "DEFAULT", "DEV", "DEVELOPER",
-		"GUEST", "HELPER", "MEDIA", "MEMBER", "MOD", "MODERATOR", "MVP",
-		"OWNER", "STAFF", "SUPPORT", "VIP", "YOUTUBE", "YT"
+		"ADMIN", "ADMINISTRATOR", "BUILDER", "CHAMPION", "DEFAULT", "DEV", "DEVELOPER",
+		"ELITE", "GUEST", "HELPER", "MEDIA", "MEMBER", "MOD", "MODERATOR", "MVP",
+		"OWNER", "STAFF", "SUPPORT", "TITAN", "VIP", "YOUTUBE", "YT"
 	);
 
 	private NickParser() {
@@ -49,43 +50,77 @@ public final class NickParser {
 	 */
 	public static Parsed parse(String profileName, String realName, String displayText) {
 		String real = realName == null || realName.isBlank() ? profileName : realName;
+		String realPlain = stripFormatting(real);
+		String profilePlain = stripFormatting(profileName);
 		if (displayText == null) {
-			return real.equals(profileName) ? Parsed.EMPTY : new Parsed(profileName, List.of(profileName));
+			return realPlain.equals(profilePlain) ? Parsed.EMPTY : new Parsed(profilePlain, List.of(profilePlain));
 		}
 
-		String display = displayText.strip();
+		String display = stripFormatting(displayText.strip());
 		if (display.isEmpty()) {
-			return real.equals(profileName) ? Parsed.EMPTY : new Parsed(profileName, List.of(profileName));
+			return realPlain.equals(profilePlain) ? Parsed.EMPTY : new Parsed(profilePlain, List.of(profilePlain));
 		}
 
 		Set<String> aliases = new LinkedHashSet<>();
 		List<String> candidates = new ArrayList<>();
+		List<String> allCaps = new ArrayList<>();
+		List<String> nameTokens = tokensOutsideBrackets(display);
 
-		for (String token : tokensOutsideBrackets(display)) {
-			if (token.equalsIgnoreCase(real) || isRankWord(token) || isAllCapsDecoration(token)) {
+		for (String token : nameTokens) {
+			if (token.equalsIgnoreCase(realPlain) || isRankWord(token)) {
+				continue;
+			}
+			if (isAllCapsDecoration(token)) {
+				allCaps.add(token);
 				continue;
 			}
 			aliases.add(token);
 			candidates.add(token);
 		}
 
-		// A nickname with a space cannot be a Java account name. Keep the whole
-		// text as an alias so chat names that use it can still be rewritten.
-		if (display.indexOf(' ') >= 0 && !display.equalsIgnoreCase(real)) {
-			aliases.add(display);
+		boolean acceptedAllCaps = false;
+		if (candidates.isEmpty() && !TokenReplacer.containsToken(display, realPlain)) {
+			// A nickname can be all caps too. Only treat an all-caps token as a
+			// decoration when the real name is also somewhere in the display.
+			for (String token : allCaps) {
+				aliases.add(token);
+				candidates.add(token);
+				acceptedAllCaps = true;
+			}
 		}
 
-		if (!real.equals(profileName)) {
+		// A nickname with a space cannot be a Java account name. Keep the
+		// whole name phrase as an alias so chat names that use it can still be
+		// rewritten, but do not include rank/bracket decorations.
+		if (!candidates.isEmpty()) {
+			List<String> phraseTokens = new ArrayList<>();
+			for (String token : nameTokens) {
+				if (isRankWord(token)) {
+					continue;
+				}
+				if (isAllCapsDecoration(token) && !(acceptedAllCaps && candidates.contains(token))) {
+					continue;
+				}
+				phraseTokens.add(token);
+			}
+			if (phraseTokens.size() > 1) {
+				String phrase = String.join(" ", phraseTokens);
+				if (!phrase.equalsIgnoreCase(realPlain)) {
+					aliases.add(phrase);
+				}
+			}
+		}
+
+		if (!realPlain.equals(profilePlain)) {
 			// The server rewrote the profile name itself. That rewritten value
 			// is the nickname shown above the player's head.
-			aliases.add(profileName);
-			String primary = candidates.size() == 1 ? candidates.getFirst() : profileName;
+			aliases.add(profilePlain);
+			String primary = candidates.size() == 1 ? candidates.getFirst() : profilePlain;
 			return new Parsed(primary, List.copyOf(aliases));
 		}
 
 		if (candidates.isEmpty()) {
-			aliases.remove(display);
-			if (aliases.isEmpty() && !TokenReplacer.containsToken(display, real)) {
+			if (aliases.isEmpty() && !TokenReplacer.containsToken(display, realPlain)) {
 				// No ASCII name token but the display is not the real name.
 				// Keep the whole string so a Unicode nickname can still match.
 				return new Parsed(display, List.of(display));
@@ -102,6 +137,29 @@ public final class NickParser {
 		return new Parsed(null, List.copyOf(aliases));
 	}
 
+	/** Returns true when a display name carries a server NPC label. */
+	public static boolean isNpcDisplay(String text) {
+		String clean = stripFormatting(text);
+		return clean != null && NPC_MARKER.matcher(clean).find();
+	}
+
+	/** Removes legacy section-sign formatting codes from a display string. */
+	public static String stripFormatting(String text) {
+		if (text == null || text.indexOf('§') < 0) {
+			return text;
+		}
+		StringBuilder out = new StringBuilder(text.length());
+		for (int i = 0; i < text.length(); i++) {
+			char c = text.charAt(i);
+			if (c == '§' && i + 1 < text.length()) {
+				i++;
+				continue;
+			}
+			out.append(c);
+		}
+		return out.toString();
+	}
+
 	/** Returns name-like tokens that are not inside [], (), {}, or <>. */
 	public static List<String> tokensOutsideBrackets(String text) {
 		List<String> tokens = new ArrayList<>();
@@ -109,9 +167,10 @@ public final class NickParser {
 			return tokens;
 		}
 
-		Matcher matcher = TOKEN.matcher(text);
+		String clean = stripFormatting(text);
+		Matcher matcher = TOKEN.matcher(clean);
 		while (matcher.find()) {
-			if (bracketDepthAt(text, matcher.start()) == 0) {
+			if (bracketDepthAt(clean, matcher.start()) == 0) {
 				tokens.add(matcher.group());
 			}
 		}

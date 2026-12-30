@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1024px">
+  <meta name="imgtl:height" content="1024px">
+  <meta name="imgtl:background" content="#fafaf7">
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #0e1310;
+      --green: #00c853;
+    }
+    html, body { background: var(--paper); margin: 0; }
+    .page { width: 100%; height: 100%; display: block; }
+    svg { width: 100%; height: 100%; display: block; }
+    .word {
+      font-family: var(--imgtl-sans);
+      font-weight: 700;
+      font-size: 160px;
+      letter-spacing: -0.05em;
+      fill: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="NoNick — NN Monogram">
+      <!-- icon: interlocked NN sharing the middle stroke -->
+      <rect x="342" y="110" width="340" height="340" rx="72" fill="#0e1310"/>
+      <g>
+        <path d="M 379 180 L 425 180 L 425 380 L 379 380 Z" fill="#fafaf7"/>
+        <path d="M 379 180 L 425 180 L 535 380 L 489 380 Z" fill="#fafaf7"/>
+        <path d="M 489 180 L 535 180 L 535 380 L 489 380 Z" fill="#00c853"/>
+        <path d="M 489 180 L 535 180 L 645 380 L 599 380 Z" fill="#00c853"/>
+        <path d="M 599 180 L 645 180 L 645 380 L 599 380 Z" fill="#00c853"/>
+      </g>
+
+      <!-- wordmark -->
+      <text class="word" x="512" y="830" text-anchor="middle">NoNi<tspan fill="#00c853">ck</tspan></text>
+    </svg>
+  </main>
+</body>
+</html>

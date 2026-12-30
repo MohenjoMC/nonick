@@ -34,4 +34,11 @@ class TokenReplacerTest {
 		assertEquals("Steve is here", TokenReplacer.replaceToken("Not Steve is here", "Not Steve", "Steve"));
 		assertTrue(TokenReplacer.containsToken("Not Steve is here", "Not Steve"));
 	}
+
+	@Test
+	void replacesANameDirectlyAfterAFormattingCode() {
+		assertEquals("§cSteve: hi", TokenReplacer.replaceToken("§cNick: hi", "Nick", "Steve"));
+		assertTrue(TokenReplacer.containsToken("§lNick joined", "Nick"));
+		assertEquals("§lNickname", TokenReplacer.replaceToken("§lNickname", "Nick", "Steve"));
+	}
 }

@@ -18,9 +18,16 @@ NoNick resolves names in steps rather than trusting one source:
 1. The profile name in the player info packet.
 2. The tab list display name, which shows whether the profile name is being
    replaced.
-3. The name Mojang embeds in the skin texture, when its profile ID matches the
-   player. This is used only when the profile name is not a valid username,
-   because the skin name can be old.
+3. The name Mojang embeds in the skin texture. When its profile ID matches the
+   player, it is used only when the profile name is not a valid username,
+   because the skin name can be old. When a server replaced the player's UUID
+   with a nickname UUID but the player still uses their own skin, the texture
+   still names the real account; that name is used once Mojang confirms the
+   nickname UUID has no account. Hypixel's preset `/nick` skins (the shared
+   donor skins from the AntiNick preset list) are ignored as a source, because
+   their texture names belong to skin donors rather than the player. Version 2
+   NPC/cached UUIDs, version 3 offline-mode UUIDs, and entries labelled `[NPC]`
+   never use this fallback.
 4. Mojang's session server.
 5. Mojang's profile lookup service at `api.minecraftservices.com`.
 6. Mojang's profile lookup service at `api.mojang.com`.
@@ -52,6 +59,7 @@ Check the rules before you join.
 
 - Modrinth: https://modrinth.com/mod/nonick
 - GitHub releases: https://github.com/MohenjoMC/nonick/releases
+- Curated Modrinth gallery and captions: [docs/screenshots/README.md](docs/screenshots/README.md)
 
 ## Install
 
@@ -133,11 +141,14 @@ the mod does not recognize.
 A server can change more than the name. NoNick cannot recover the real name
 when:
 
-- The server changes the player's UUID as well as the name. The UUID is the
-  only link to the Minecraft account, so a new UUID points at nothing.
+- The server changes the player's UUID as well as the name and also replaces
+  the skin with a random or donor skin, including one of Hypixel's preset
+  `/nick` skins. The UUID stops pointing at the real account and the skin
+  belongs to a donor, so there is nothing left to recover from.
 - The server runs in offline mode and generates its own UUIDs. Mojang has no
   account for those UUIDs, and the profile name is the only name the client
-  receives.
+  receives. A display-name-only nickname can still be detected from the tab
+  list, but a rewritten profile name cannot be resolved to a Mojang account.
 - A nickname plugin draws names with armor stands, text displays, or a custom
   chat format that does not use the player's name component. Those are not
   player names from the client's point of view, so the mod leaves them alone.

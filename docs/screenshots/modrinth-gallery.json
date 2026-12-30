@@ -1,0 +1,78 @@
+{
+  "project": "NoNick",
+  "modrinth_url": "https://modrinth.com/mod/nonick",
+  "gallery": [
+    {
+      "order": 1,
+      "file": "01-chat-rewrite.png",
+      "title": "Chat rewrite",
+      "caption": "The server calls the player xX_Nick_Xx. The NoNick note reports the real account name Player0, and the join message is rewritten to Player0.",
+      "source": "client gametest",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 2,
+      "file": "02-tab-list-rewrite.png",
+      "title": "Tab list rewrite",
+      "caption": "The same player appears as Player0 in the tab list instead of the nickname xX_Nick_Xx.",
+      "source": "client gametest",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 3,
+      "file": "03-settings.png",
+      "title": "Settings screen",
+      "caption": "The in-game settings screen with General, Where names appear, Detection, and Advanced sections.",
+      "source": "client gametest",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 4,
+      "file": "04-status-command.png",
+      "title": "/nonick status",
+      "caption": "Shows whether NoNick is on, how many players are using a nickname, and how many UUID answers are cached.",
+      "source": "client gametest",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 5,
+      "file": "05-hypixel-lobby-nametag.png",
+      "title": "Nametags on Hypixel",
+      "caption": "A player nametag above their head in a live Hypixel lobby, with rank colors and decorations kept.",
+      "source": "live Hypixel test",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 6,
+      "file": "06-hypixel-lobby-tab-list.png",
+      "title": "Tab list on Hypixel",
+      "caption": "The Hypixel lobby tab list with ranks, team colors, and prefixes preserved.",
+      "source": "live Hypixel test",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 7,
+      "file": "07-hypixel-lobby-player-nametags.png",
+      "title": "Multiple player nametags",
+      "caption": "Several players in a Hypixel lobby with their nametags drawn cleanly above their heads.",
+      "source": "live Hypixel test",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "order": 8,
+      "file": "08-hypixel-bedwars-ingame.png",
+      "title": "In-game on Hypixel",
+      "caption": "Live Hypixel gameplay with the tab list, scoreboard, and player names rendered with NoNick active.",
+      "source": "live Hypixel test",
+      "width": 854,
+      "height": 480
+    }
+  ]
+}

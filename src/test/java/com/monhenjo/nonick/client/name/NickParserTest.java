@@ -62,6 +62,57 @@ class NickParserTest {
 	}
 
 	@Test
+	void allCapsNicknameWithARankPrefixIsFound() {
+		NickParser.Parsed parsed = NickParser.parse("Steve", "Steve", "[VIP] NICK");
+		assertTrue(parsed.nicked());
+		assertEquals("NICK", parsed.primary());
+		assertTrue(parsed.aliases().contains("NICK"));
+	}
+
+	@Test
+	void allCapsTeamTagAfterTheNameIsStillIgnored() {
+		NickParser.Parsed parsed = NickParser.parse("Steve", "Steve", "[VIP] Steve RED");
+		assertFalse(parsed.nicked());
+	}
+
+	@Test
+	void literalFormattingCodesDoNotBecomeNameTokens() {
+		NickParser.Parsed parsed = NickParser.parse("Steve", "Steve", "§b[MVP§c+§b] §cNick");
+		assertTrue(parsed.nicked());
+		assertEquals("Nick", parsed.primary());
+		assertFalse(parsed.aliases().contains("MVP"));
+		assertFalse(parsed.aliases().contains("lMVP"));
+	}
+
+	@Test
+	void decoratedMultiWordNicknameDropsTheRankPrefix() {
+		NickParser.Parsed parsed = NickParser.parse("Steve", "Steve", "§7[VIP] §fNot Steve");
+		assertTrue(parsed.nicked());
+		assertTrue(parsed.aliases().contains("Not Steve"));
+		assertFalse(parsed.aliases().contains("[VIP] Not Steve"));
+	}
+
+	@Test
+	void formattedProfileAndDisplayDoNotLookLikeANickname() {
+		assertFalse(NickParser.parse("§eDoorman", "§eDoorman", "§8[NPC]  §eDoorman").nicked());
+		assertFalse(NickParser.parse("§kMPo", "§kMPo", "§8[NPC] §kMPo").nicked());
+	}
+
+	@Test
+	void pikaRankWordOutsideBracketsIsNotANickname() {
+		assertFalse(NickParser.parse("Gamer_Ghost_07", "Gamer_Ghost_07", "§7§lElite§f Gamer_Ghost_07§7").nicked());
+		assertFalse(NickParser.parse("TOMZ_PC", "TOMZ_PC", "§7§lTitan§f TOMZ_PC§7").nicked());
+		assertFalse(NickParser.parse("TOBZ_PC", "TOBZ_PC", "§7§lChampion§f TOBZ_PC§7").nicked());
+	}
+
+	@Test
+	void npcDisplayIsRecognised() {
+		assertTrue(NickParser.isNpcDisplay("§8[NPC] §eDoorman"));
+		assertTrue(NickParser.isNpcDisplay("[npc] q31obxyv"));
+		assertFalse(NickParser.isNpcDisplay("§7Gamer_Ghost_07"));
+	}
+
+	@Test
 	void usernameRules() {
 		assertTrue(NickParser.looksLikeUsername("Steve"));
 		assertTrue(NickParser.looksLikeUsername("xX_Nick_Xx"));

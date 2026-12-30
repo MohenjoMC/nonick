@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1024px">
+  <meta name="imgtl:height" content="1024px">
+  <meta name="imgtl:background" content="#fafaf7">
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #0e1310;
+      --green: #00c853;
+    }
+    html, body { background: var(--paper); margin: 0; }
+    .page { width: 100%; height: 100%; display: block; }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="NoNick">
+      <g transform="translate(0 -30)">
+        <!-- nameplate -->
+        <rect x="92" y="126" width="840" height="196" rx="46" fill="#0e1310"/>
+        <rect x="108" y="142" width="808" height="164" rx="34" fill="none" stroke="#fafaf7" stroke-opacity="0.12" stroke-width="2"/>
+
+        <!-- gibberish glyphs: 3 broken 5x6 pixel characters, 14px cells -->
+        <g fill="#00c853">
+          <rect x="162" y="182" width="42" height="14"/>
+          <rect x="148" y="196" width="14" height="28"/>
+          <rect x="204" y="196" width="14" height="14"/>
+          <rect x="176" y="210" width="28" height="14"/>
+          <rect x="162" y="224" width="14" height="14"/>
+          <rect x="148" y="238" width="14" height="14"/>
+          <rect x="190" y="238" width="28" height="14"/>
+          <rect x="162" y="252" width="42" height="14"/>
+          <rect x="204" y="224" width="14" height="14" fill="#fafaf7" fill-opacity="0.35"/>
+
+          <rect x="248" y="182" width="56" height="14"/>
+          <rect x="234" y="196" width="14" height="42"/>
+          <rect x="304" y="196" width="14" height="14"/>
+          <rect x="290" y="210" width="28" height="14" fill="#fafaf7" fill-opacity="0.35"/>
+          <rect x="276" y="224" width="28" height="14"/>
+          <rect x="248" y="238" width="28" height="14"/>
+          <rect x="304" y="238" width="14" height="28"/>
+          <rect x="234" y="252" width="70" height="14"/>
+          <rect x="262" y="196" width="14" height="14" fill="#fafaf7" fill-opacity="0.35"/>
+
+          <rect x="338" y="182" width="14" height="42"/>
+          <rect x="352" y="182" width="42" height="14"/>
+          <rect x="380" y="196" width="14" height="28"/>
+          <rect x="352" y="224" width="14" height="14" fill="#fafaf7" fill-opacity="0.35"/>
+          <rect x="366" y="238" width="42" height="14"/>
+          <rect x="338" y="252" width="70" height="14"/>
+          <rect x="394" y="210" width="14" height="14" fill="#fafaf7" fill-opacity="0.35"/>
+        </g>
+        <g fill="#fafaf7" fill-opacity="0.3">
+          <rect x="140" y="174" width="8" height="8"/>
+          <rect x="224" y="176" width="8" height="8"/>
+          <rect x="326" y="256" width="8" height="8"/>
+          <rect x="412" y="186" width="8" height="8"/>
+          <rect x="420" y="236" width="8" height="8"/>
+        </g>
+
+        <!-- slash -->
+        <path d="M 462 168 L 510 168 L 476 288 L 428 288 Z" fill="#00c853"/>
+
+        <!-- decoded wordmark -->
+        <text x="536" y="267" font-family="var(--imgtl-sans)" font-weight="700" font-size="118" letter-spacing="-0.055em" fill="#fafaf7">NoNi<tspan fill="#00c853">ck</tspan></text>
+
+        <!-- player -->
+        <g>
+          <!-- torso / hoodie -->
+          <path d="M 322 712 Q 322 664 372 664 L 652 664 Q 702 664 702 712 L 728 908 Q 728 960 676 960 L 348 960 Q 296 960 296 908 Z" fill="#0e1310"/>
+          <path d="M 296 908 Q 296 960 348 960 L 676 960 Q 728 960 728 908 L 720 880 Q 708 920 660 920 L 364 920 Q 316 920 304 880 Z" fill="#fafaf7" fill-opacity="0.06"/>
+          <!-- collar -->
+          <path d="M 462 664 L 512 732 L 562 664 Z" fill="#fafaf7"/>
+          <path d="M 512 732 L 546 732 L 560 678 L 512 678 Z" fill="#00c853"/>
+          <!-- chest eye -->
+          <circle cx="512" cy="832" r="38" fill="#00c853"/>
+          <circle cx="512" cy="832" r="17" fill="#0e1310"/>
+          <circle cx="506" cy="825" r="5.5" fill="#fafaf7"/>
+
+          <!-- head 8x8 pixel face, 40px cells -->
+          <g transform="translate(352 356)">
+            <rect x="0" y="0" width="320" height="320" fill="#fafaf7"/>
+            <!-- hair -->
+            <g fill="#0e1310">
+              <rect x="0" y="0" width="320" height="40"/>
+              <rect x="0" y="40" width="320" height="40"/>
+              <rect x="0" y="80" width="80" height="40"/>
+              <rect x="240" y="80" width="80" height="40"/>
+              <rect x="0" y="120" width="40" height="40"/>
+              <rect x="280" y="120" width="40" height="40"/>
+            </g>
+            <!-- green eyes -->
+            <g fill="#00c853">
+              <rect x="80" y="160" width="80" height="40"/>
+              <rect x="200" y="160" width="80" height="40"/>
+            </g>
+            <!-- centered pupils -->
+            <g fill="#0e1310">
+              <rect x="100" y="160" width="40" height="40"/>
+              <rect x="220" y="160" width="40" height="40"/>
+            </g>
+            <!-- nose shading -->
+            <g fill="#0e1310" fill-opacity="0.12">
+              <rect x="120" y="200" width="80" height="40"/>
+              <rect x="160" y="240" width="40" height="40"/>
+            </g>
+            <!-- mouth -->
+            <g fill="#0e1310">
+              <rect x="120" y="280" width="80" height="40"/>
+            </g>
+          </g>
+          <!-- head outline -->
+          <rect x="352" y="356" width="320" height="320" fill="none" stroke="#0e1310" stroke-width="12"/>
+        </g>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>

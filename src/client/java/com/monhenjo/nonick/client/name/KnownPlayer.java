@@ -13,14 +13,20 @@ public final class KnownPlayer {
 	private String profileName = "";
 	private String displayText;
 	private String skinName;
+	private boolean skinMatchesId;
+	private int uuidVersion = 4;
 	private String realName = "";
 	private String nick;
 	private List<String> aliases = List.of();
 	private boolean nicked;
 	private boolean lookupDone;
+	private boolean lookupMissed;
 
 	public KnownPlayer(UUID id) {
 		this.id = id;
+		if (id != null) {
+			uuidVersion = id.version();
+		}
 	}
 
 	public UUID id() {
@@ -47,6 +53,10 @@ public final class KnownPlayer {
 		return nick;
 	}
 
+	public List<String> aliases() {
+		return aliases;
+	}
+
 	public boolean nicked() {
 		return nicked;
 	}
@@ -61,21 +71,37 @@ public final class KnownPlayer {
 
 	public void resetLookup() {
 		lookupDone = false;
+		lookupMissed = false;
 	}
 
 	/**
 	 * @return true when this update just revealed a name the player had not seen
 	 */
-	public boolean update(String newProfileName, String newDisplayText, String cachedRealName, String newSkinName) {
+	public boolean update(
+		String newProfileName,
+		String newDisplayText,
+		String cachedRealName,
+		boolean lookupMissing,
+		String newSkinName,
+		boolean newSkinMatchesId,
+		int newUuidVersion
+	) {
 		String oldReal = realName;
 		boolean wasNicked = nicked;
 
 		profileName = newProfileName == null ? "" : newProfileName;
 		displayText = newDisplayText;
 		skinName = newSkinName;
+		skinMatchesId = newSkinMatchesId;
+		uuidVersion = newUuidVersion;
+		if (lookupMissing) {
+			lookupMissed = true;
+		}
+
 		if (cachedRealName != null && !cachedRealName.isBlank()) {
 			realName = cachedRealName;
-		} else if (skinName != null && !NickParser.looksLikeUsername(profileName)) {
+			lookupMissed = false;
+		} else if (useSkinName(lookupMissing)) {
 			realName = skinName;
 		} else {
 			realName = profileName;
@@ -92,18 +118,21 @@ public final class KnownPlayer {
 	}
 
 	/**
-	 * Called when Mojang has no answer. If the profile name was not a valid
-	 * username and the skin blob carried a matching account name, use it.
+	 * Called when Mojang has no answer for the UUID. A matching texture name
+	 * can fill in an invalid profile name, and a mismatched texture on a
+	 * nick-style UUID can name the real account when the player uses their own
+	 * skin.
 	 *
 	 * @return true when this changed the name that will be drawn
 	 */
 	public boolean lookupFailed() {
 		String oldReal = realName;
-		if (skinName != null && !skinName.isBlank() && !NickParser.looksLikeUsername(profileName)) {
+		lookupMissed = true;
+		if (useSkinName(true)) {
 			realName = skinName;
-			recompute();
 		}
 		lookupDone = true;
+		recompute();
 		return nicked && !realName.equals(oldReal);
 	}
 
@@ -112,9 +141,46 @@ public final class KnownPlayer {
 		String oldReal = realName;
 		if (name != null && !name.isBlank()) {
 			realName = name;
+			lookupMissed = false;
 		}
 		recompute();
 		return nicked && !realName.equals(oldReal);
+	}
+
+	/**
+	 * Whether the skin texture can be trusted as the account name.
+	 *
+	 * <p>A texture whose profile ID matches the player is safe, but its name
+	 * may predate a Minecraft account rename, so it is only preferred when the
+	 * profile name itself is not a valid username. A mismatched texture can be
+	 * a nicked player using their own skin. Version 2 UUIDs are Hypixel NPCs
+	 * and cached-lobby placeholders, version 3 UUIDs are offline-mode
+	 * accounts, and either can carry somebody else's skin, so they are left
+	 * alone. For a version 4 UUID we wait until Mojang says the UUID has no
+	 * account, so a real player with a custom skin is not mislabelled.
+	 */
+	private boolean useSkinName(boolean lookupMissing) {
+		if (skinName == null || !NickParser.looksLikeUsername(skinName)) {
+			return false;
+		}
+		if (NickParser.isNpcDisplay(displayText)) {
+			return false;
+		}
+		if (NickPresetSkins.isPreset(null, skinName)) {
+			// Hypixel /nick preset skins are shared donor skins, so the
+			// texture owner is not the player's account.
+			return false;
+		}
+		if (skinMatchesId) {
+			return !NickParser.looksLikeUsername(profileName);
+		}
+		if (uuidVersion == 2 || uuidVersion == 3) {
+			return false;
+		}
+		if (uuidVersion == 4 && !lookupMissing && !lookupMissed) {
+			return false;
+		}
+		return !skinName.equalsIgnoreCase(profileName);
 	}
 
 	private void recompute() {

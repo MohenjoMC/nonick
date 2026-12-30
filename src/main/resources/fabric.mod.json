@@ -3,7 +3,7 @@
 	"id": "nonick",
 	"version": "${version}",
 	"name": "NoNick",
-	"description": "Shows the real Minecraft account name behind server nicknames. It rewrites nametags, the tab list, and chat, and can ask Mojang which account owns a UUID when a server replaces the profile name itself.",
+	"description": "Reveals the real Minecraft account name behind server nicknames in nametags, the tab list, and chat.",
 	"authors": [
 		"monhenjo"
 	],

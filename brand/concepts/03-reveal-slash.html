@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1024px">
+  <meta name="imgtl:height" content="1024px">
+  <meta name="imgtl:background" content="#fafaf7">
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #0e1310;
+      --green: #00c853;
+    }
+    html, body { background: var(--paper); margin: 0; }
+    .page { width: 100%; height: 100%; display: block; }
+    svg { width: 100%; height: 100%; display: block; }
+    .tagword {
+      font-family: var(--imgtl-sans);
+      font-weight: 700;
+      font-size: 104px;
+      letter-spacing: -0.05em;
+      fill: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="NoNick — Reveal Slash">
+      <!-- icon: pixel N with green diagonal -->
+      <rect x="402" y="210" width="220" height="220" rx="48" fill="#0e1310"/>
+      <g>
+        <!-- left + right bars -->
+        <g fill="#fafaf7">
+          <rect x="427" y="235" width="34" height="34"/>
+          <rect x="427" y="269" width="34" height="34"/>
+          <rect x="427" y="303" width="34" height="34"/>
+          <rect x="427" y="337" width="34" height="34"/>
+          <rect x="427" y="371" width="34" height="34"/>
+          <rect x="563" y="235" width="34" height="34"/>
+          <rect x="563" y="269" width="34" height="34"/>
+          <rect x="563" y="303" width="34" height="34"/>
+          <rect x="563" y="337" width="34" height="34"/>
+          <rect x="563" y="371" width="34" height="34"/>
+        </g>
+        <!-- diagonal -->
+        <g fill="#00c853">
+          <rect x="461" y="269" width="34" height="34"/>
+          <rect x="495" y="303" width="34" height="34"/>
+          <rect x="529" y="337" width="34" height="34"/>
+        </g>
+      </g>
+
+      <!-- nametag: scrambled nick -> slash -> real wordmark -->
+      <rect x="96" y="560" width="832" height="250" rx="56" fill="#0e1310"/>
+
+      <g fill="#00c853">
+        <!-- glyph 1 -->
+        <rect x="150" y="650" width="30" height="10"/>
+        <rect x="140" y="660" width="10" height="30"/>
+        <rect x="170" y="670" width="20" height="10"/>
+        <rect x="160" y="680" width="10" height="20"/>
+        <rect x="180" y="680" width="10" height="10"/>
+        <rect x="140" y="700" width="10" height="10"/>
+        <rect x="150" y="710" width="30" height="10"/>
+        <rect x="176" y="660" width="10" height="10" fill="#fafaf7" fill-opacity="0.35"/>
+        <!-- glyph 2 -->
+        <rect x="212" y="650" width="40" height="10"/>
+        <rect x="212" y="660" width="10" height="40"/>
+        <rect x="232" y="670" width="10" height="10"/>
+        <rect x="222" y="680" width="10" height="10"/>
+        <rect x="242" y="680" width="10" height="30"/>
+        <rect x="212" y="700" width="40" height="10"/>
+        <rect x="232" y="690" width="10" height="10" fill="#fafaf7" fill-opacity="0.35"/>
+        <!-- glyph 3 -->
+        <rect x="278" y="650" width="10" height="30"/>
+        <rect x="288" y="650" width="30" height="10"/>
+        <rect x="308" y="660" width="10" height="20"/>
+        <rect x="288" y="680" width="10" height="10" fill="#fafaf7" fill-opacity="0.35"/>
+        <rect x="298" y="690" width="30" height="10"/>
+        <rect x="278" y="700" width="50" height="10"/>
+        <rect x="318" y="670" width="10" height="10" fill="#fafaf7" fill-opacity="0.35"/>
+      </g>
+
+      <line x1="420" y1="752" x2="492" y2="610" stroke="#00c853" stroke-width="34"/>
+
+      <text class="tagword" x="540" y="722">NoNi<tspan fill="#00c853">ck</tspan></text>
+    </svg>
+  </main>
+</body>
+</html>

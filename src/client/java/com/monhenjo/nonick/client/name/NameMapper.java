@@ -16,9 +16,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -28,6 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class NameMapper {
 	private final MojangNameCache cache;
+	private final Map<UUID, String> debugSeen = new ConcurrentHashMap<>();
 	private final Map<UUID, KnownPlayer> players = new ConcurrentHashMap<>();
 	private final Map<UUID, String> announced = new HashMap<>();
 	private ClientPacketListener connection;
@@ -47,6 +50,7 @@ public final class NameMapper {
 				connection = null;
 				players.clear();
 				announced.clear();
+				debugSeen.clear();
 			}
 			return;
 		}
@@ -55,6 +59,7 @@ public final class NameMapper {
 			connection = current;
 			players.clear();
 			announced.clear();
+			debugSeen.clear();
 			tickCounter = 0;
 		}
 
@@ -65,6 +70,8 @@ public final class NameMapper {
 	}
 
 	private void scan(ClientPacketListener listener, NoNickConfig config) {
+		Set<PlayerInfo> listed = new HashSet<>(listener.getListedOnlinePlayers());
+		Set<UUID> present = new HashSet<>();
 		for (PlayerInfo info : listener.getOnlinePlayers()) {
 			GameProfile profile = info.getProfile();
 			if (profile == null || profile.id() == null) {
@@ -72,27 +79,87 @@ public final class NameMapper {
 			}
 
 			UUID id = profile.id();
+			present.add(id);
 			KnownPlayer known = players.computeIfAbsent(id, KnownPlayer::new);
-			String display = info.getTabListDisplayName() == null ? null : info.getTabListDisplayName().getString();
-			String cached = config.mojangLookup || cache.hasFreshAnswer(id, config.cacheHours)
-				? cache.cachedName(id, config.cacheHours)
-				: null;
-			String skinName = SkinNameExtractor.profileName(profile);
+			String display = parseDisplayText(info, profile);
+			boolean cachedAnswer = cache.hasFreshAnswer(id, config.cacheHours);
+			String cached = cachedAnswer ? cache.cachedName(id, config.cacheHours) : null;
+			boolean lookupMissing = cachedAnswer && cached == null;
+			SkinNameExtractor.TextureInfo texture = SkinNameExtractor.texture(profile);
+			String skinName = texture == null ? null : texture.profileName();
+			String usableSkinName = texture == null || texture.isPreset() ? null : skinName;
+			boolean skinMatchesId = texture != null && texture.matches(id);
 
-			if (known.update(profile.name(), display, cached, skinName) && config.notifyOnJoin) {
+			if (known.update(profile.name(), display, cached, lookupMissing, usableSkinName, skinMatchesId, id.version())
+				&& config.notifyOnJoin) {
 				announce(known);
 			}
 
-			if (config.mojangLookup && !known.lookupDone()
-				&& !cache.hasFreshAnswer(id, config.cacheHours)) {
+			if (config.debugLog) {
+				var team = info.getTeam();
+				String teamText = team == null ? null : team.getPlayerPrefix().getString() + "|" + team.getPlayerSuffix().getString();
+				String debugDisplay = displayText(info, profile);
+				String signature = profile.name() + "|" + debugDisplay + "|" + skinName + "|" + known.realName()
+					+ "|" + known.nick() + "|" + known.nicked() + "|" + known.aliases() + "|" + listed.contains(info) + "|" + teamText;
+				if (!signature.equals(debugSeen.put(id, signature))) {
+					NoNick.LOGGER.info("NoNick raw {} listed={} profile='{}' display='{}' tab='{}' skin='{}' texture='{}' team='{}' real='{}' nick='{}' nicked={} aliases={}",
+						id, listed.contains(info), profile.name(), debugDisplay, display, skinName, SkinNameExtractor.rawTexture(profile), teamText,
+						known.realName(), known.nick(), known.nicked(), known.aliases());
+				}
+			}
+
+			if (config.mojangLookup && !known.lookupDone() && !cachedAnswer) {
 				cache.request(id, config.cacheHours);
 			}
 		}
+
+		players.keySet().removeIf(id -> !present.contains(id));
+		announced.keySet().removeIf(id -> !present.contains(id));
+		debugSeen.keySet().removeIf(id -> !present.contains(id));
 
 		if (config.debugLog) {
 			NoNick.LOGGER.info("NoNick: {} players, {} nicked, {} cached lookups",
 				players.size(), nickedPlayers().size(), cache.size());
 		}
+	}
+
+	/**
+	 * The tab list display name is the only name the server can rewrite to a
+	 * nickname. Team prefixes and suffixes are rank, clan, and status
+	 * decorations, so they stay out of nickname parsing.
+	 */
+	private static String parseDisplayText(PlayerInfo info, GameProfile profile) {
+		Component tabDisplay = info.getTabListDisplayName();
+		if (tabDisplay != null) {
+			String text = tabDisplay.getString();
+			if (!text.isBlank()) {
+				return text;
+			}
+		}
+		return profile.name();
+	}
+
+	private static String displayText(PlayerInfo info, GameProfile profile) {
+		Component tabDisplay = info.getTabListDisplayName();
+		var team = info.getTeam();
+		if (tabDisplay == null && team == null) {
+			return null;
+		}
+		StringBuilder display = new StringBuilder();
+		if (team != null) {
+			String prefix = team.getPlayerPrefix().getString();
+			if (!prefix.isEmpty()) {
+				display.append(prefix).append(' ');
+			}
+		}
+		display.append(tabDisplay != null ? tabDisplay.getString() : profile.name());
+		if (team != null) {
+			String suffix = team.getPlayerSuffix().getString();
+			if (!suffix.isEmpty()) {
+				display.append(' ').append(suffix);
+			}
+		}
+		return display.toString();
 	}
 
 	private void drainLookups(Minecraft minecraft, NoNickConfig config) {
@@ -258,6 +325,7 @@ public final class NameMapper {
 	public void clearSession() {
 		players.clear();
 		announced.clear();
+		debugSeen.clear();
 		connection = null;
 	}
 
@@ -265,6 +333,7 @@ public final class NameMapper {
 		cache.clear();
 		players.clear();
 		announced.clear();
+		debugSeen.clear();
 	}
 
 	public int cachedCount() {
