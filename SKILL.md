@@ -160,10 +160,12 @@ One source tree builds every version through `-P` overrides; the matrix lives
 in `.github/workflows/build.yml`:
 
 ```sh
-for v in 26.1 26.1.1 26.1.2 26.2 26.3; do
+for v in 26.1 26.1.1 26.1.2 26.2 26.3 26.4 26.4.1; do
   case $v in
     26.2) api=0.161.0+26.2; cloth=26.2.155; menu=20.0.3; mcdep='~26.2'; cdep='>=26.2.0';;
     26.3) api=0.164.0+26.3; cloth=26.3.159; menu=21.0.0; mcdep='~26.3'; cdep='>=26.3.0';;
+    26.4) api=0.169.4+26.4; cloth=26.4.162; menu=22.0.0-rc.3; mcdep='~26.4'; cdep='>=26.4.0';;
+    26.4.1) api=0.170.1+26.4.1; cloth=26.4.173; menu=22.0.0-rc.3; mcdep='~26.4'; cdep='>=26.4.0';;
     *)    api=0.155.3+26.1.2; cloth=26.1.154; menu=18.0.2; mcdep='~26.1'; cdep='>=26.1.0';;
   esac
   ./gradlew build -Pminecraft_version=$v -Pfabric_api_version=$api \
@@ -175,7 +177,7 @@ done
 Split the work: gametests need a display host (the Mac has one; CI needs
 xvfb), CI compiles the rest of the matrix. First compile error after bumping a
 version names the API that moved — check `ClientCompat` there first. Done
-when: all five versions build clean and drop `build/libs/nonick-1.0.0+<mc>.jar`.
+when: all seven versions build clean and drop `build/libs/nonick-1.0.0+<mc>.jar`.
 
 ## Jar forensics
 
