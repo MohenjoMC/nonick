@@ -1,6 +1,6 @@
 # NoNick
 
-NoNick is a client-side Fabric mod for Minecraft 26.3. It shows the real
+NoNick is a client-side Fabric mod for Minecraft 26.1.x. It shows the real
 Minecraft account name behind a server nickname.
 
 Nicknames usually live in one of three places:
@@ -63,24 +63,22 @@ Check the rules before you join.
 
 ## Install
 
-1. Install Fabric Loader 0.19.5 or newer for Minecraft 26.3.
+1. Install Fabric Loader 0.19.5 or newer for Minecraft 26.1.x.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
    [Cloth Config](https://modrinth.com/mod/cloth-config) in your `mods` folder.
-3. Put the jar for your Minecraft version, for example `nonick-1.0.0+26.3.jar`, in the same folder.
+3. Put the jar for your Minecraft version, for example `nonick-1.0.0+26.1.2.jar`, in the same folder.
 4. Mod Menu is optional. Install it if you want a settings button in the mod
    list.
 
 ## Supported versions
 
-The build matrix covers every Minecraft 26.x release:
+The build matrix covers every Minecraft 26.1.x release:
 
 | Minecraft | Fabric API | Cloth Config |
 | --- | --- | --- |
-| 26.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.2 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.2 | 0.161.0+26.2 | 26.2.155 |
-| 26.3 | 0.164.0+26.3 | 26.3.159 |
+| 26.1 | 0.155.5+26.1.2 | 26.1.170 |
+| 26.1.1 | 0.155.5+26.1.2 | 26.1.170 |
+| 26.1.2 | 0.155.5+26.1.2 | 26.1.170 |
 
 Each build produces its own jar, named `nonick-1.0.0+<minecraft>.jar`.
 
@@ -176,21 +174,21 @@ Java 25 is required.
 ./gradlew build
 ```
 
-The remapped jar is in `build/libs/nonick-1.0.0+26.3.jar` by default.
+The remapped jar is in `build/libs/nonick-1.0.0+26.1.2.jar` by default.
 
 To build another version, override the Minecraft and dependency versions:
 
 ```sh
 ./gradlew build \
   -Pminecraft_version=26.1.2 \
-  -Pfabric_api_version=0.155.3+26.1.2 \
-  -Pcloth_config_version=26.1.154 \
+  -Pfabric_api_version=0.155.5+26.1.2 \
+  -Pcloth_config_version=26.1.170 \
   -Pmodmenu_version=18.0.2 \
   -Pminecraft_dependency=~26.1 \
   -Pcloth_config_dependency='>=26.1.0'
 ```
 
-GitHub Actions runs the full 26.x matrix on every push and uploads one artifact
+GitHub Actions runs the full 26.1.x matrix on every push and uploads one artifact
 per Minecraft version.
 
 Run the unit tests with:
