@@ -1,6 +1,6 @@
 ---
 name: mod-development-testing
-description: "Testing loop for the NoNick client-side Fabric mod (MohenjoMC/nonick) — unit-test the name parser, run the Loom client gametest and read back screenshots, verify mixin targets against decompiled Minecraft sources, and build the whole 26.x matrix with -P overrides. Use when building, testing or debugging NoNick, adding a mixin or resolution step, porting to a new 26.x release, or when a gradle run misbehaves on the Mac or e3 build hosts."
+description: "Testing loop for the NoNick client-side Fabric mod (MohenjoMC/nonick) — unit-test the name parser, run the Loom client gametest and read back screenshots, verify mixin targets against decompiled Minecraft sources, and build the 26.2 target with -P overrides. Use when building, testing or debugging NoNick, adding a mixin or resolution step, porting to a new 26.x release, or when a gradle run misbehaves on the Mac or e3 build hosts."
 version: 1.0.0
 author: MohenjoMC
 license: CC0-1.0
@@ -154,28 +154,22 @@ inside the row, not the shape of the box.
 
 Done when: every screenshot shows the rewritten text a human would read.
 
-## Layer 4 — the 26.x matrix
+## Layer 4 — the 26.2 build target
 
-One source tree builds every version through `-P` overrides; the matrix lives
-in `.github/workflows/build.yml`:
+One source tree builds the target version through `-P` overrides; the matrix
+lives in `.github/workflows/build.yml`:
 
 ```sh
-for v in 26.1 26.1.1 26.1.2 26.2 26.3; do
-  case $v in
-    26.2) api=0.161.0+26.2; cloth=26.2.155; menu=20.0.3; mcdep='~26.2'; cdep='>=26.2.0';;
-    26.3) api=0.164.0+26.3; cloth=26.3.159; menu=21.0.0; mcdep='~26.3'; cdep='>=26.3.0';;
-    *)    api=0.155.3+26.1.2; cloth=26.1.154; menu=18.0.2; mcdep='~26.1'; cdep='>=26.1.0';;
-  esac
-  ./gradlew build -Pminecraft_version=$v -Pfabric_api_version=$api \
-    -Pcloth_config_version=$cloth -Pmodmenu_version=$menu \
-    -Pminecraft_dependency=$mcdep -Pcloth_config_dependency=$cdep
-done
+./gradlew build -Pminecraft_version=26.2 \
+  -Pfabric_api_version=0.161.2+26.2 -Pcloth_config_version=26.2.171 \
+  -Pmodmenu_version=20.0.5 -Pminecraft_dependency='~26.2' \
+  -Pcloth_config_dependency='>=26.2.0'
 ```
 
-Split the work: gametests need a display host (the Mac has one; CI needs
-xvfb), CI compiles the rest of the matrix. First compile error after bumping a
-version names the API that moved — check `ClientCompat` there first. Done
-when: all five versions build clean and drop `build/libs/nonick-1.0.0+<mc>.jar`.
+Gametests need a display host (the Mac has one; CI needs xvfb); CI compiles the
+mod. First compile error after bumping a version names the API that moved —
+check `ClientCompat` there first. Done when: the build is clean and drops
+`build/libs/nonick-1.0.0+26.2.jar`.
 
 ## Jar forensics
 
