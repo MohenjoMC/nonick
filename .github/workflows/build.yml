@@ -1,4 +1,4 @@
-# Build one jar for every Minecraft 26.x release.
+# Build one jar for Minecraft 26.3.
 name: build
 
 on:
@@ -13,30 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: "26.1"
-            api: "0.155.3+26.1.2"
-            cloth: "26.1.154"
-            modmenu: "18.0.2"
-            mc_dep: "~26.1"
-            cloth_dep: ">=26.1.0"
-          - mc: "26.1.1"
-            api: "0.155.3+26.1.2"
-            cloth: "26.1.154"
-            modmenu: "18.0.2"
-            mc_dep: "~26.1"
-            cloth_dep: ">=26.1.0"
-          - mc: "26.1.2"
-            api: "0.155.3+26.1.2"
-            cloth: "26.1.154"
-            modmenu: "18.0.2"
-            mc_dep: "~26.1"
-            cloth_dep: ">=26.1.0"
-          - mc: "26.2"
-            api: "0.161.0+26.2"
-            cloth: "26.2.155"
-            modmenu: "20.0.3"
-            mc_dep: "~26.2"
-            cloth_dep: ">=26.2.0"
           - mc: "26.3"
             api: "0.164.0+26.3"
             cloth: "26.3.159"

@@ -72,14 +72,10 @@ Check the rules before you join.
 
 ## Supported versions
 
-The build matrix covers every Minecraft 26.x release:
+The build matrix covers Minecraft 26.3:
 
 | Minecraft | Fabric API | Cloth Config |
 | --- | --- | --- |
-| 26.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.2 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.2 | 0.161.0+26.2 | 26.2.155 |
 | 26.3 | 0.164.0+26.3 | 26.3.159 |
 
 Each build produces its own jar, named `nonick-1.0.0+<minecraft>.jar`.
@@ -190,8 +186,8 @@ To build another version, override the Minecraft and dependency versions:
   -Pcloth_config_dependency='>=26.1.0'
 ```
 
-GitHub Actions runs the full 26.x matrix on every push and uploads one artifact
-per Minecraft version.
+GitHub Actions runs the 26.3 build on every push and uploads the jar as an
+artifact.
 
 Run the unit tests with:
 
