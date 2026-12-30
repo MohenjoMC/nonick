@@ -12,7 +12,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -55,9 +55,9 @@ public final class NoNickClient implements ClientModInitializer {
 		NoNickConfigManager.init();
 		mapper = new NameMapper(FabricLoader.getInstance().getConfigDir());
 
-		KeyMappingHelper.registerKeyMapping(TOGGLE_KEY);
-		KeyMappingHelper.registerKeyMapping(CONFIG_KEY);
-		KeyMappingHelper.registerKeyMapping(COPY_KEY);
+		KeyBindingHelper.registerKeyBinding(TOGGLE_KEY);
+		KeyBindingHelper.registerKeyBinding(CONFIG_KEY);
+		KeyBindingHelper.registerKeyBinding(COPY_KEY);
 
 		ClientTickEvents.END_CLIENT_TICK.register(NoNickClient::onEndTick);
 		ClientCommandRegistrationCallback.EVENT.register(NoNickCommands::register);

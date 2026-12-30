@@ -7,7 +7,7 @@ import com.monhenjo.nonick.client.config.NoNickConfig;
 import com.monhenjo.nonick.client.config.NoNickConfigManager;
 import com.monhenjo.nonick.client.name.KnownPlayer;
 import com.monhenjo.nonick.client.name.NameMapper;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
@@ -21,23 +21,23 @@ public final class NoNickCommands {
 	}
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext context) {
-		dispatcher.register(ClientCommands.literal("nonick")
+		dispatcher.register(ClientCommandManager.literal("nonick")
 			.executes(ctx -> status(ctx.getSource()))
-			.then(ClientCommands.literal("toggle").executes(ctx -> {
+			.then(ClientCommandManager.literal("toggle").executes(ctx -> {
 				NoNickClient.toggle(ctx.getSource().getClient());
 				return 1;
 			}))
-			.then(ClientCommands.literal("status").executes(ctx -> status(ctx.getSource())))
-			.then(ClientCommands.literal("list").executes(ctx -> list(ctx.getSource())))
-			.then(ClientCommands.literal("config").executes(ctx -> {
+			.then(ClientCommandManager.literal("status").executes(ctx -> status(ctx.getSource())))
+			.then(ClientCommandManager.literal("list").executes(ctx -> list(ctx.getSource())))
+			.then(ClientCommandManager.literal("config").executes(ctx -> {
 				NoNickClient.openConfigScreen(ctx.getSource().getClient());
 				return 1;
 			}))
-			.then(ClientCommands.literal("copy").executes(ctx -> {
+			.then(ClientCommandManager.literal("copy").executes(ctx -> {
 				NoNickClient.copyTarget(ctx.getSource().getClient());
 				return 1;
 			}))
-			.then(ClientCommands.literal("clear").executes(ctx -> {
+			.then(ClientCommandManager.literal("clear").executes(ctx -> {
 				NameMapper mapper = NoNickClient.mapper();
 				if (mapper != null) {
 					mapper.clearCache();
@@ -45,8 +45,8 @@ public final class NoNickCommands {
 				ctx.getSource().sendFeedback(Component.translatable("text.nonick.clear.done"));
 				return 1;
 			}))
-			.then(ClientCommands.literal("who")
-				.then(ClientCommands.argument("player", StringArgumentType.word())
+			.then(ClientCommandManager.literal("who")
+				.then(ClientCommandManager.argument("player", StringArgumentType.word())
 					.suggests((ctx, builder) -> {
 						NameMapper mapper = NoNickClient.mapper();
 						if (mapper != null) {
@@ -59,8 +59,8 @@ public final class NoNickCommands {
 						return builder.buildFuture();
 					})
 					.executes(ctx -> who(ctx.getSource(), StringArgumentType.getString(ctx, "player")))))
-			.then(ClientCommands.literal("lookup")
-				.then(ClientCommands.argument("player", StringArgumentType.word())
+			.then(ClientCommandManager.literal("lookup")
+				.then(ClientCommandManager.argument("player", StringArgumentType.word())
 					.executes(ctx -> lookup(ctx.getSource(), StringArgumentType.getString(ctx, "player")))))
 		);
 	}
