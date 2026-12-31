@@ -13,7 +13,7 @@ import java.lang.reflect.Method;
  * 26.2, and 26.3. Everything else is compiled against the normal API.
  */
 public final class ClientCompat {
-	private static final InputConstants.Type KEYBOARD = findKeyboardType();
+	private static final InputConstants.Type KEYBOARD = InputConstants.Type.KEYSYM;
 
 	private ClientCompat() {
 	}
@@ -155,17 +155,5 @@ public final class ClientCompat {
 			}
 		}
 		return null;
-	}
-
-	private static InputConstants.Type findKeyboardType() {
-		for (String name : new String[]{"KEYBOARD", "KEYSYM"}) {
-			try {
-				Field field = InputConstants.Type.class.getField(name);
-				return (InputConstants.Type) field.get(null);
-			} catch (ReflectiveOperationException ignored) {
-				// Try the older name.
-			}
-		}
-		throw new IllegalStateException("No keyboard input type found");
 	}
 }
