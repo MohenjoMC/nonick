@@ -19,7 +19,7 @@ public final class NoNickClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
-			singleplayer.getConnection().waitForChunksRender();
+			singleplayer.getClientLevel().waitForChunksRender();
 			context.runOnClient(minecraft -> NoNickConfigManager.get().debugLog = true);
 			context.waitTicks(25);
 
@@ -81,7 +81,7 @@ public final class NoNickClientGameTest implements FabricClientGameTest {
 				if (info == null) {
 					throw new AssertionError("local player info is missing");
 				}
-				return minecraft.gui.hud.getTabList().getNameForDisplay(info).getString();
+				return minecraft.gui.getTabList().getNameForDisplay(info).getString();
 			});
 			if (!realName.equals(tabName)) {
 				throw new AssertionError("tab list still shows the nickname: " + tabName);
