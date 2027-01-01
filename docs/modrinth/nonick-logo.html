@@ -4,39 +4,31 @@
   <meta charset="utf-8">
   <meta name="imgtl:width" content="1600px">
   <meta name="imgtl:height" content="800px">
-  <meta name="imgtl:background" content="#000000">
+  <meta name="imgtl:background" content="transparent">
   <style>
-    :root {
-      --paper: #fafaf7;
-      --ink: #000000;
-      --green: #00c853;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--ink); }
-    .logo {
-      width: 1600px;
-      height: 800px;
-      background: var(--ink);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    .word {
-      font-family: var(--imgtl-sans), sans-serif;
-      font-size: 336px;
-      font-weight: 700;
-      letter-spacing: -.065em;
-      line-height: 1;
-      color: var(--paper);
-      white-space: nowrap;
-      transform: translateX(-.035em);
-    }
-    .word .nick { color: var(--green); }
+    html, body { width: 1600px; height: 800px; background: transparent; overflow: hidden; }
+    body { display: grid; place-items: center; }
+    .logo { position: relative; width: 640px; height: 640px; }
+    .sq { position: absolute; inset: 0; background: #111827; border-radius: 120px; }
+    .pill { position: absolute; left: 70px; top: 180px; width: 500px; height: 280px; background: #E5E7EB; border-radius: 60px; }
+    .dot { position: absolute; left: 120px; top: 270px; width: 65px; height: 65px; border-radius: 50%; background: #111827; }
+    .txt { position: absolute; left: 215px; top: 265px; font-family: "Liberation Sans", Arial, sans-serif; font-size: 99px; font-weight: 400; line-height: 1; color: #111827; white-space: nowrap; }
+    .badge { position: absolute; left: 420px; top: 400px; width: 185px; height: 185px; border-radius: 50%; background: #22C55E; }
+    .badge svg { position: absolute; inset: 0; width: 185px; height: 185px; display: block; }
   </style>
 </head>
 <body>
   <main class="logo" role="img" aria-label="NoNick">
-    <div class="word">No<span class="nick">Nick.</span></div>
+    <div class="sq"></div>
+    <div class="pill"></div>
+    <div class="dot"></div>
+    <div class="txt">NoNick</div>
+    <div class="badge">
+      <svg viewBox="0 0 37 37" aria-hidden="true">
+        <path d="M9.4 19.4 L15.9 25.4 L28.4 11.4" fill="none" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </main>
 </body>
 </html>
