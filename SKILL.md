@@ -169,7 +169,7 @@ lives in `.github/workflows/build.yml`:
 Gametests need a display host (the Mac has one; CI needs xvfb); CI compiles the
 mod. First compile error after bumping a version names the API that moved —
 check `ClientCompat` there first. Done when: the build is clean and drops
-`build/libs/nonick-1.0.0+26.2.jar`.
+`build/libs/nonick-1.1.0+26.2.jar`.
 
 ## Jar forensics
 
