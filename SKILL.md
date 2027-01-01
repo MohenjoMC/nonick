@@ -173,7 +173,7 @@ done
 Split the work: gametests need a display host (the Mac has one; CI needs
 xvfb), CI compiles the rest of the matrix. First compile error after bumping a
 version names the API that moved — check `ClientCompat` there first. Done
-when: all three versions build clean and drop `build/libs/nonick-1.0.0+<mc>.jar`.
+when: all three versions build clean and drop `build/libs/nonick-1.1.0+<mc>.jar`.
 
 ## Jar forensics
 
