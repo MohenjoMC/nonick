@@ -1,12 +1,10 @@
-![NoNick](https://raw.githubusercontent.com/MohenjoMC/nonick/main/docs/modrinth/nonick-logo.png)
+![NoNick](https://raw.githubusercontent.com/MohenjoMC/nonick/main/docs/modrinth/assets/nonick-icon-128.png)
 
-NoNick is a client-side Fabric mod for Minecraft 1.21.11 through 26.4.1. It shows the real Minecraft account name behind a server nickname in nametags, the tab list, chat, and join messages. Everything happens on your own screen, and the server is never told what you found.
-
-![NoNick overview: nametags, chat, tab list, commands, keys, server rules, limits, and privacy](https://raw.githubusercontent.com/MohenjoMC/nonick/main/docs/modrinth/nonick-features.png)
+NoNick is a client-side Fabric mod for Minecraft 1.21.11 through 26.4.1. It shows the real account name behind a server nickname in nametags, the tab list, chat, and join messages. Everything runs on your screen, so the server never knows what you found.
 
 ## Download
 
-Pick the jar for your Minecraft version. Install Fabric API and Cloth Config first. Mod Menu is optional.
+Install Fabric API and Cloth Config first. Mod Menu is optional.
 
 | Minecraft | Jar |
 | --- | --- |
@@ -21,6 +19,12 @@ Pick the jar for your Minecraft version. Install Fabric API and Cloth Config fir
 
 The 1.21.11 build needs Java 21. The 26.x builds need Java 25.
 
+## What it does
+
+- Replaces nicknames with real account names in nametags, the tab list, chat, and join messages.
+- Reads the account profile that the server sends, then asks Mojang for the owner of a UUID when a server replaces the profile name.
+- Caches answers locally and keeps every rewrite on your own client.
+
 <details>
 <summary>Server rules</summary>
 
@@ -33,8 +37,8 @@ NoNick only changes your screen. Some servers forbid revealing nicknames or hidd
 
 NoNick cannot recover the real name when:
 
-- the server changes the player's UUID and replaces the skin with a random or donor skin
-- the server is in offline mode and rewrites the profile name
+- the server changes the player's UUID and gives the player a random or donor skin
+- the server runs in offline mode and rewrites the profile name
 - a plugin draws names with armor stands, text displays, or a custom chat format
 - the server sends only the nickname in every packet
 
