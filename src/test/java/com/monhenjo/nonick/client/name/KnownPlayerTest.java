@@ -87,6 +87,23 @@ class KnownPlayerTest {
 	}
 
 	@Test
+	void npcProfileWithFormattingCodesIgnoresAMismatchedSkin() {
+		String profile = "§l§r§k§6§f§o§1§6";
+		KnownPlayer npc = new KnownPlayer(uuid(4));
+		assertFalse(npc.update(profile, profile, null, false, "SoloWS2", false, 4));
+		assertFalse(npc.lookupFailed());
+		assertFalse(npc.nicked());
+		assertEquals(profile, npc.realName());
+
+		String digits = "§f§1§5§e§1§2§r§8";
+		KnownPlayer other = new KnownPlayer(uuid(4));
+		assertFalse(other.update(digits, digits, null, false, "MantriXxD", false, 4));
+		assertFalse(other.lookupFailed());
+		assertFalse(other.nicked());
+		assertEquals(digits, other.realName());
+	}
+
+	@Test
 	void matchingSkinIsOnlyUsedWhenTheProfileNameIsNotAUsername() {
 		KnownPlayer broken = new KnownPlayer(uuid(4));
 		assertTrue(broken.update("§kNick", null, null, false, "RealAccount", true, 4));
