@@ -3,7 +3,7 @@
 	"id": "nonick",
 	"version": "${version}",
 	"name": "NoNick",
-	"description": "Reveals the real Minecraft account name behind server nicknames in nametags, the tab list, and chat.",
+	"description": "Shows the real Minecraft account name behind server nicknames in nametags, the tab list, chat, and join messages.",
 	"authors": [
 		"monhenjo"
 	],

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1600px">
+  <meta name="imgtl:height" content="800px">
+  <meta name="imgtl:background" content="#000000">
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #000000;
+      --green: #00c853;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--ink); }
+    .logo {
+      width: 1600px;
+      height: 800px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .word {
+      font-family: var(--imgtl-sans), sans-serif;
+      font-size: 336px;
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1;
+      color: var(--paper);
+      white-space: nowrap;
+      transform: translateX(-.035em);
+    }
+    .word .nick { color: var(--green); }
+  </style>
+</head>
+<body>
+  <main class="logo" role="img" aria-label="NoNick">
+    <div class="word">No<span class="nick">Nick.</span></div>
+  </main>
+</body>
+</html>

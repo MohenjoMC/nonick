@@ -66,7 +66,7 @@ Check the rules before you join.
 1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.4 or 26.4.1.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
    [Cloth Config](https://modrinth.com/mod/cloth-config) in your `mods` folder.
-3. Put the jar for your Minecraft version, for example `nonick-1.0.0+26.4.1.jar`, in the same folder.
+3. Put the jar for your Minecraft version, for example `nonick-1.1.0+26.4.1.jar`, in the same folder.
 4. Mod Menu is optional. Install it if you want a settings button in the mod
    list.
 
@@ -84,7 +84,7 @@ The build matrix covers every Minecraft 26.x release:
 | 26.4 | 0.169.4+26.4 | 26.4.162 |
 | 26.4.1 | 0.170.1+26.4.1 | 26.4.173 |
 
-Each build produces its own jar, named `nonick-1.0.0+<minecraft>.jar`.
+Each build produces its own jar, named `nonick-1.1.0+<minecraft>.jar`.
 
 ## Controls
 
@@ -178,7 +178,7 @@ Java 25 is required.
 ./gradlew build
 ```
 
-The remapped jar is in `build/libs/nonick-1.0.0+26.4.1.jar` by default.
+The remapped jar is in `build/libs/nonick-1.1.0+26.4.1.jar` by default.
 
 To build another version, override the Minecraft and dependency versions:
 
