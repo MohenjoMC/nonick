@@ -174,6 +174,13 @@ public final class KnownPlayer {
 		if (skinMatchesId) {
 			return !NickParser.looksLikeUsername(profileName);
 		}
+		if (profileName.indexOf('§') >= 0
+			|| !NickParser.looksLikeUsername(NickParser.stripFormatting(profileName))) {
+			// Server-made NPC profiles carry formatting codes or no real
+			// username at all. The skin copied onto them belongs to someone
+			// else, so a mismatched texture says nothing about an account.
+			return false;
+		}
 		if (uuidVersion == 2 || uuidVersion == 3) {
 			return false;
 		}

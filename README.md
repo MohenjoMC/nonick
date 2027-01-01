@@ -66,7 +66,7 @@ Check the rules before you join.
 1. Install Fabric Loader 0.20.1 or newer for Minecraft 1.21.11.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
    [Cloth Config](https://modrinth.com/mod/cloth-config) in your `mods` folder.
-3. Put the jar for your Minecraft version, for example `nonick-1.0.0+1.21.11.jar`, in the same folder.
+3. Put the jar for your Minecraft version, for example `nonick-1.1.0+1.21.11.jar`, in the same folder.
 4. Mod Menu is optional. Install it if you want a settings button in the mod
    list.
 
@@ -78,7 +78,7 @@ The build targets Minecraft 1.21.11:
 | --- | --- | --- | --- |
 | 1.21.11 | 0.141.7+1.21.11 | 21.11.169 | 17.0.1 |
 
-Each build produces its own jar, named `nonick-1.0.0+<minecraft>.jar`.
+Each build produces its own jar, named `nonick-1.1.0+<minecraft>.jar`.
 
 ## Controls
 
@@ -172,7 +172,7 @@ Java 21 is required.
 ./gradlew build
 ```
 
-The remapped jar is in `build/libs/nonick-1.0.0+1.21.11.jar` by default.
+The remapped jar is in `build/libs/nonick-1.1.0+1.21.11.jar` by default.
 
 To build against different dependency versions, override them on the command
 line:
