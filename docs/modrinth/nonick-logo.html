@@ -4,43 +4,39 @@
   <meta charset="utf-8">
   <meta name="imgtl:width" content="1600px">
   <meta name="imgtl:height" content="800px">
-  <meta name="imgtl:background" content="#fafaf7">
+  <meta name="imgtl:background" content="#000000">
   <style>
     :root {
       --paper: #fafaf7;
-      --ink: #0e1310;
+      --ink: #000000;
       --green: #00c853;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--paper); }
+    html, body { background: var(--ink); }
     .logo {
       width: 1600px;
       height: 800px;
-      background: var(--paper);
+      background: var(--ink);
       display: grid;
       place-items: center;
       overflow: hidden;
     }
-    .mark { width: 720px; height: 720px; display: block; }
     .word {
-      font-family: var(--imgtl-sans);
-      font-weight: 700;
+      font-family: var(--imgtl-sans), sans-serif;
       font-size: 336px;
-      letter-spacing: -0.06em;
-      fill: var(--ink);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1;
+      color: var(--paper);
+      white-space: nowrap;
+      transform: translateX(-.035em);
     }
-    .ck { fill: var(--green); }
+    .word .nick { color: var(--green); }
   </style>
 </head>
 <body>
   <main class="logo" role="img" aria-label="NoNick">
-    <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true">
-      <text class="word" x="128" y="468">No</text>
-      <text class="word" x="238" y="788">Ni<tspan class="ck">ck</tspan></text>
-      <circle cx="486" cy="579" r="33" fill="#00c853"/>
-      <circle cx="486" cy="579" r="14" fill="#0e1310"/>
-      <circle cx="481" cy="573" r="4" fill="#fafaf7"/>
-    </svg>
+    <div class="word">No<span class="nick">Nick.</span></div>
   </main>
 </body>
 </html>
