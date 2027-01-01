@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="imgtl:width" content="1000px">
+  <meta name="imgtl:height" content="5035px">
+  <meta name="imgtl:background" content="#000000">
+  <style>
+    :root {
+      --black: #000000;
+      --paper: #fafaf7;
+      --green: #00c853;
+      --muted: rgba(250, 250, 247, .64);
+      --line: rgba(250, 250, 247, .18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--black); }
+    body {
+      color: var(--paper);
+      font-family: var(--imgtl-sans), sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 1000px;
+      background: var(--black);
+      overflow: hidden;
+    }
+    .green { color: var(--green); }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 42px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      display: block;
+    }
+    .brand b {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1;
+      color: var(--paper);
+    }
+    .brand b .nick { color: var(--green); }
+    .meta {
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero { padding: 44px 56px 48px; }
+    .hero-shot {
+      margin-top: 44px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    h1 {
+      margin-top: 40px;
+      font-family: var(--imgtl-display), serif;
+      font-size: 118px;
+      font-weight: 400;
+      line-height: .92;
+      letter-spacing: -.025em;
+      color: var(--paper);
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      padding: 46px 56px 54px;
+      border-top: 1px solid var(--line);
+    }
+    .head {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .num {
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--green);
+    }
+    h2 {
+      font-family: var(--imgtl-display), serif;
+      font-size: 70px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.015em;
+      color: var(--paper);
+    }
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------- COMMANDS ---------- */
+    .cmd-table { border-top: 2px solid var(--green); }
+    .cols, .crow {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      align-items: center;
+    }
+    .cols {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .crow {
+      min-height: 62px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmd {
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .cmd .root { color: var(--green); }
+    .cmd .name { color: var(--paper); }
+    .cmd .arg { color: rgba(250, 250, 247, .58); }
+    .desc {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      color: rgba(250, 250, 247, .8);
+    }
+    .keys-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 2px;
+      border: 1px solid rgba(250, 250, 247, .55);
+      background: var(--black);
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--paper);
+    }
+    .keys-row b { color: var(--paper); font-weight: 600; }
+    .keys-row .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--line);
+      margin: 0 4px;
+    }
+
+    /* ---------- SERVER RULES ---------- */
+    .callout {
+      border-left: 4px solid var(--green);
+      padding: 4px 0 4px 28px;
+      max-width: 820px;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.36;
+      letter-spacing: -.015em;
+      color: var(--paper);
+    }
+
+    /* ---------- LIMITS ---------- */
+    .limits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 42px;
+    }
+    .limit .lbl {
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--green);
+      margin-bottom: 9px;
+    }
+    .limit h3 {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+      color: var(--paper);
+    }
+    .limit p {
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ---------- PRIVACY ---------- */
+    .privacy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .p-label {
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .p-big {
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      margin-bottom: 10px;
+      color: var(--paper);
+    }
+    .p-small {
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      padding: 26px 56px 32px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--imgtl-mono), monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer b { color: var(--paper); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <img src="assets/nonick-icon-512.png" alt="">
+          <b>No<span class="nick">Nick.</span></b>
+        </div>
+        <div class="meta">Fabric / Minecraft 26.x</div>
+      </div>
+
+      <div class="hero-shot">
+        <img src="assets/05-hypixel-lobby-nametag.png" alt="Player nametags in a live Hypixel lobby">
+      </div>
+
+      <h1>The name behind<br><em>the nickname.</em></h1>
+    </section>
+
+    <!-- 01 NAMETAGS -->
+    <section class="section">
+      <div class="head"><span class="num">01</span><h2>Nametags</h2></div>
+      <div class="shot">
+        <img src="assets/07-hypixel-lobby-player-nametags.png" alt="Nametags above players in a live Hypixel lobby">
+      </div>
+    </section>
+
+    <!-- 02 CHAT -->
+    <section class="section">
+      <div class="head"><span class="num">02</span><h2>Chat</h2></div>
+      <div class="shot">
+        <img src="assets/01-chat-rewrite.png" alt="Chat shows Player0 instead of xX_Nick_Xx">
+      </div>
+    </section>
+
+    <!-- 03 TAB LIST -->
+    <section class="section">
+      <div class="head"><span class="num">03</span><h2>Tab list</h2></div>
+      <div class="shot">
+        <img src="assets/02-tab-list-rewrite.png" alt="Tab list shows Player0 instead of xX_Nick_Xx">
+      </div>
+    </section>
+
+    <!-- 04 COMMANDS -->
+    <section class="section">
+      <div class="head"><span class="num">04</span><h2>Commands</h2></div>
+      <div class="cmd-table">
+        <div class="cols"><div>Command</div><div>Description</div></div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">status</span></div>
+          <div class="desc">Show status and cache counts</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">toggle</span></div>
+          <div class="desc">Turn NoNick on or off</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">list</span></div>
+          <div class="desc">List nicknamed players on the server</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">who</span> <span class="arg">&lt;name&gt;</span></div>
+          <div class="desc">Show the real name, visible name, and UUID</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">lookup</span> <span class="arg">&lt;name&gt;</span></div>
+          <div class="desc">Ask Mojang again for the account name</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">copy</span></div>
+          <div class="desc">Copy the real name in your crosshair</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">config</span></div>
+          <div class="desc">Open the settings screen</div>
+        </div>
+        <div class="crow">
+          <div class="cmd"><span class="root">/nonick</span> <span class="name">clear</span></div>
+          <div class="desc">Remove cached names and the player table</div>
+        </div>
+      </div>
+      <div class="keys-row">
+        <span class="key">F6</span><span><b>Toggle</b> NoNick</span>
+        <span class="divider"></span>
+        <span class="key">F7</span><span><b>Open</b> settings</span>
+        <span class="divider"></span>
+        <span class="key">Unbound</span><span><b>Copy</b> real name</span>
+      </div>
+    </section>
+
+    <!-- 05 SERVER RULES -->
+    <section class="section">
+      <div class="head"><span class="num">05</span><h2>Server rules</h2></div>
+      <p class="callout">NoNick only changes your screen. Some servers forbid revealing nicknames or hidden identities. Check the rules before you join.</p>
+    </section>
+
+    <!-- 06 LIMITS -->
+    <section class="section">
+      <div class="head"><span class="num">06</span><h2>Limits</h2></div>
+      <div class="limits">
+        <div class="limit">
+          <div class="lbl">01</div>
+          <h3>UUID and skin both replaced</h3>
+          <p>No original account is left to match, including preset /nick skins.</p>
+        </div>
+        <div class="limit">
+          <div class="lbl">02</div>
+          <h3>Offline mode with a rewritten profile name</h3>
+          <p>Mojang has no account for the generated UUID.</p>
+        </div>
+        <div class="limit">
+          <div class="lbl">03</div>
+          <h3>Names drawn by a plugin</h3>
+          <p>Armor stands, text displays, and custom chat formats are not player names.</p>
+        </div>
+        <div class="limit">
+          <div class="lbl">04</div>
+          <h3>Nickname in every packet</h3>
+          <p>There is no other name to compare against.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 PRIVACY -->
+    <section class="section">
+      <div class="head"><span class="num">07</span><h2>Privacy</h2></div>
+      <div class="privacy">
+        <div>
+          <div class="p-label">SENT</div>
+          <div class="p-big">One UUID and a user agent, per online-mode player.</div>
+          <div class="p-small">To Mojang's session server, once per lookup. Answers are cached locally. Turn off Check UUIDs with Mojang to stop the requests.</div>
+        </div>
+        <div>
+          <div class="p-label">NOT SENT</div>
+          <div class="p-big">Chat contents, server addresses, or player names.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>License / <b>CC0-1.0</b></div>
+      <div>Fabric / <b>Minecraft 26.3</b></div>
+    </footer>
+
+  </main>
+</body>
+</html>
