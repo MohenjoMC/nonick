@@ -1,47 +1,16 @@
 # Modrinth description
 
-Image-first description for the NoNick Modrinth page.
+The Modrinth body lives in [`nonick-body.md`](nonick-body.md). It starts with the NoNick logo as a markdown image and keeps the rest as plain markdown.
 
-## Default files
+## Files
 
 | File | Use |
 | --- | --- |
-| [`nonick-logo.png`](nonick-logo.png) | Top banner, 1600x800, pure black background |
-| [`nonick-features.png`](nonick-features.png) | Feature overview, 1000x5060, Contact Sheet direction |
 | [`nonick-body.md`](nonick-body.md) | Ready-to-paste Modrinth body |
-| [`nonick-logo.html`](nonick-logo.html) | Source for the top banner |
-| [`nonick-features.html`](nonick-features.html) | Source for the feature overview |
-| [`assets/`](assets) | Logo mark and screenshots used by the HTML |
+| [`assets/nonick-icon-512.png`](assets/nonick-icon-512.png) | Project icon and source logo |
+| [`assets/nonick-icon-128.png`](assets/nonick-icon-128.png) | Logo shown at the top of the body and README |
+| [`nonick-logo.png`](nonick-logo.png) | Legacy wide banner |
+| [`nonick-features.png`](nonick-features.png) | Legacy feature poster |
+| [`concepts/`](concepts) | Alternate poster drafts |
 
-## Design directions
-
-All three cover the same topics: Nametags, Chat, Tab list, Commands, key
-binds, Server rules, Limits, Privacy, and License.
-
-| Direction | Height | Look |
-| --- | --- | --- |
-| [`a-field-guide.png`](concepts/a-field-guide.png) | 5035 | Editorial index, serif headline, hairline rules |
-| [`b-contact-sheet.png`](concepts/b-contact-sheet.png) | 5060 | Paper photo plates, green offset blocks, light command card |
-| [`c-signal-poster.png`](concepts/c-signal-poster.png) | 5142 | Full-bleed screenshots, oversized uppercase headings |
-
-[`concepts/contact-sheet.png`](concepts/contact-sheet.png) shows all three side
-by side.
-
-The Contact Sheet direction is the current default in `nonick-features.*`. To
-switch, copy the chosen concept HTML and PNG over `nonick-features.html` and
-`nonick-features.png`; the body path stays the same.
-
-Every banner uses flat fills from the NoNick palette: pure black `#000000`,
-paper `#fafaf7`, and green `#00c853`. There are no gradients.
-
-## Render
-
-```sh
-imgtl render docs/modrinth/nonick-logo.html --out docs/modrinth/nonick-logo.png
-imgtl render docs/modrinth/nonick-features.html --out docs/modrinth/nonick-features.png
-imgtl render docs/modrinth/concepts/a-field-guide.html --out docs/modrinth/concepts/a-field-guide.png
-imgtl render docs/modrinth/concepts/b-contact-sheet.html --out docs/modrinth/concepts/b-contact-sheet.png
-imgtl render docs/modrinth/concepts/c-signal-poster.html --out docs/modrinth/concepts/c-signal-poster.png
-```
-
-The body embeds the PNGs from `main` after they are committed and pushed.
+The old banner and feature poster are no longer part of the Modrinth body.

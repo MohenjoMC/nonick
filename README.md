@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/modrinth/assets/nonick-icon-512.png" width="128" alt="NoNick">
-</p>
+![NoNick](docs/modrinth/assets/nonick-icon-128.png)
 
 # NoNick
 
