@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/modrinth/assets/nonick-icon-512.png" width="128" alt="NoNick">
+</p>
+
 # NoNick
 
 NoNick is a client-side Fabric mod for Minecraft 26.4 and 26.4.1. It shows the real
