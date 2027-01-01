@@ -1,6 +1,6 @@
-![NoNick](https://raw.githubusercontent.com/MohenjoMC/nonick/main/docs/modrinth/assets/nonick-icon-128.png)
-
 NoNick is a client-side Fabric mod for Minecraft 1.21.11 through 26.4.1. It shows the real account name behind a server nickname in nametags, the tab list, chat, and join messages. Everything runs on your screen, so the server never knows what you found.
+
+![NoNick on Hypixel](https://raw.githubusercontent.com/MohenjoMC/nonick/main/docs/modrinth/assets/example.gif)
 
 ## Download
 
