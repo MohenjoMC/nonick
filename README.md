@@ -1,7 +1,7 @@
 # NoNick
 
-NoNick is a client-side Fabric mod for Minecraft 26.3. It shows the real
-Minecraft account name behind a server nickname.
+NoNick is a client-side Fabric mod for Minecraft 1.21.11 through 26.4.1. It
+shows the real Minecraft account name behind a server nickname.
 
 Nicknames usually live in one of three places:
 
@@ -23,11 +23,9 @@ NoNick resolves names in steps rather than trusting one source:
    because the skin name can be old. When a server replaced the player's UUID
    with a nickname UUID but the player still uses their own skin, the texture
    still names the real account; that name is used once Mojang confirms the
-   nickname UUID has no account. Hypixel's preset `/nick` skins (the shared
-   donor skins from the AntiNick preset list) are ignored as a source, because
-   their texture names belong to skin donors rather than the player. Version 2
-   NPC/cached UUIDs, version 3 offline-mode UUIDs, and entries labelled `[NPC]`
-   never use this fallback.
+   nickname UUID has no account. Hypixel's preset `/nick` skins are ignored as
+   a source, because their texture names belong to skin donors rather than the
+   player. NPC and offline-mode profiles never use the skin fallback.
 4. Mojang's session server.
 5. Mojang's profile lookup service at `api.minecraftservices.com`.
 6. Mojang's profile lookup service at `api.mojang.com`.
@@ -43,11 +41,11 @@ drawn.
 - Names above players' heads, with team colors and prefixes kept by default.
 - Names in the tab list.
 - The sender name in player chat.
-- Nicknames in join, leave, and death messages.
+- Nicknames in join, leave, death, and server messages.
 - Optional chat note when a nickname is first detected.
 
-Everything happens on your client. No packets are sent to the server except
-the optional Mojang UUID lookup described below.
+Everything happens on your client. The mod sends no packets to the server
+except the optional Mojang UUID lookup described below.
 
 ## Before you use it
 
@@ -63,26 +61,29 @@ Check the rules before you join.
 
 ## Install
 
-1. Install Fabric Loader 0.19.5 or newer for Minecraft 26.3.
+1. Install Fabric Loader. The 1.21.11 and 26.4 builds were built with Loader
+   0.20.1. The 26.1 to 26.3 builds were built with Loader 0.19.5.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
    [Cloth Config](https://modrinth.com/mod/cloth-config) in your `mods` folder.
-3. Put the jar for your Minecraft version, for example `nonick-1.0.0+26.3.jar`, in the same folder.
+3. Put the jar for your Minecraft version, for example
+   `nonick-1.1.0+26.3.jar`, in the same folder.
 4. Mod Menu is optional. Install it if you want a settings button in the mod
    list.
 
 ## Supported versions
 
-The build matrix covers every Minecraft 26.x release:
+| Minecraft | Fabric API | Cloth Config | Mod Menu | Java |
+| --- | --- | --- | --- | --- |
+| 1.21.11 | 0.141.7+1.21.11 | 21.11.169 | 17.0.1 | 21 |
+| 26.1 | 0.155.5+26.1.2 | 26.1.170 | 18.0.2 | 25 |
+| 26.1.1 | 0.155.5+26.1.2 | 26.1.170 | 18.0.2 | 25 |
+| 26.1.2 | 0.155.5+26.1.2 | 26.1.170 | 18.0.2 | 25 |
+| 26.2 | 0.161.2+26.2 | 26.2.171 | 20.0.5 | 25 |
+| 26.3 | 0.164.0+26.3 | 26.3.159 | 21.0.0 | 25 |
+| 26.4 | 0.170.1+26.4.1 | 26.4.173 | 22.0.0-rc.3 | 25 |
+| 26.4.1 | 0.170.1+26.4.1 | 26.4.173 | 22.0.0-rc.3 | 25 |
 
-| Minecraft | Fabric API | Cloth Config |
-| --- | --- | --- |
-| 26.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.1 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.1.2 | 0.155.3+26.1.2 | 26.1.154 |
-| 26.2 | 0.161.0+26.2 | 26.2.155 |
-| 26.3 | 0.164.0+26.3 | 26.3.159 |
-
-Each build produces its own jar, named `nonick-1.0.0+<minecraft>.jar`.
+Each build produces its own jar, named `nonick-1.1.0+<minecraft>.jar`.
 
 ## Controls
 
@@ -128,8 +129,8 @@ too` appends the nickname in gray, for example `Steve (xX_Nick_Xx)`.
 
 **Detection** controls the join note, the Mojang UUID check, and the cache
 lifetime. The UUID check is on by default and only runs for online-mode UUIDs.
-It sends the UUID to `sessionserver.mojang.com` and reads the account name from
-the response. Answers are stored in `config/nonick-names.json` for 24 hours by
+It sends the UUID to Mojang's public APIs and reads the account name from the
+response. Answers are stored in `config/nonick-names.json` for 24 hours by
 default. Set the cache to a lower value if you change accounts often, or a
 higher value on a stable server.
 
@@ -161,37 +162,40 @@ mod can catch the profile-name case on other servers.
 
 ## Privacy
 
-The mod sends one HTTPS request per online-mode UUID to Mojang's public session
-server. It sends the UUID and a user agent string, nothing else. The response is
-cached locally. Turn off `Check UUIDs with Mojang` if you do not want those
-requests.
+The mod sends one HTTPS request per online-mode UUID to Mojang's public
+session and profile lookup APIs. It sends the UUID and a user agent string,
+nothing else. The response is cached locally. Turn off `Check UUIDs with
+Mojang` if you do not want those requests.
 
 NoNick does not send chat contents, server addresses, or player names anywhere.
 
 ## Build
 
-Java 25 is required.
+Java 25 is required for the 26.x builds. The 1.21.11 branch builds with Java 21.
 
 ```sh
 ./gradlew build
 ```
 
-The remapped jar is in `build/libs/nonick-1.0.0+26.3.jar` by default.
+The remapped jar is in `build/libs/nonick-1.1.0+26.3.jar` by default.
 
 To build another version, override the Minecraft and dependency versions:
 
 ```sh
 ./gradlew build \
   -Pminecraft_version=26.1.2 \
-  -Pfabric_api_version=0.155.3+26.1.2 \
-  -Pcloth_config_version=26.1.154 \
+  -Pfabric_api_version=0.155.5+26.1.2 \
+  -Pcloth_config_version=26.1.170 \
   -Pmodmenu_version=18.0.2 \
   -Pminecraft_dependency=~26.1 \
   -Pcloth_config_dependency='>=26.1.0'
 ```
 
-GitHub Actions runs the full 26.x matrix on every push and uploads one artifact
-per Minecraft version.
+The 1.21.11 and 26.4.x builds need small source changes, so they live on the
+`port/1.21.11` and `port/26.4` branches. The other branches are
+`port/26.1`, `port/26.2`, and `port/26.3`. GitHub Actions builds the 26.1 to
+26.3 jars on every push to `main` and uploads one artifact per Minecraft
+version.
 
 Run the unit tests with:
 
@@ -199,9 +203,9 @@ Run the unit tests with:
 ./gradlew test
 ```
 
-The unit tests cover nickname parsing and whole-token replacement. A client
-game test also opens the settings screen, runs the status command, and rewrites
-a fake nickname in chat and the tab list:
+The unit tests cover nickname parsing, whole-token replacement, and the name
+resolution rules. A client game test also opens the settings screen, runs the
+status command, and rewrites a fake nickname in chat and the tab list:
 
 ```sh
 ./gradlew runClientGameTest

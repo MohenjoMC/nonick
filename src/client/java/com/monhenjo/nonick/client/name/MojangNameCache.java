@@ -39,7 +39,7 @@ public final class MojangNameCache {
 		"https://api.minecraftservices.com/minecraft/profile/lookup/",
 		"https://api.mojang.com/minecraft/profile/lookup/"
 	};
-	private static final String USER_AGENT = "NoNick/1.0.0 (Fabric client mod)";
+	private static final String USER_AGENT = "NoNick/1.1.0 (Fabric client mod)";
 	private static final Type CACHE_TYPE = new TypeToken<Map<String, Entry>>() {
 	}.getType();
 
